@@ -32,36 +32,85 @@ document.querySelector('.cart-btn').addEventListener('click', function() {
 });
 
 // Newsletter subscription
-document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
-    e.preventDefault();
-    const emailInput = document.querySelector('.newsletter-input');
-    const email = emailInput.value.trim();
-    
-    if (email && email.includes('@')) {
-        alert('Thank you for subscribing! Check your email for a 20% discount code.');
-        emailInput.value = '';
-    } else {
-        alert('Please enter a valid email address.');
+const newsletterForm = document.querySelector('.newsletter-form');
+const newsletterInput = document.querySelector('.newsletter-input');
+if (newsletterForm && newsletterInput) {
+    newsletterForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = newsletterInput.value.trim();
+        if (email && email.includes('@')) {
+            alert('Thank you for subscribing! Check your email for a 20% discount code.');
+            newsletterInput.value = '';
+        } else {
+            alert('Please enter a valid email address.');
+        }
+    });
+}
+
+const popupOverlay = document.getElementById('welcome-popup');
+if (popupOverlay) {
+    const popupClose = popupOverlay.querySelector('.popup-close');
+    const popupForm = popupOverlay.querySelector('.popup-form');
+    const popupInput = popupOverlay.querySelector('.popup-input');
+
+    const openPopup = () => {
+        popupOverlay.classList.add('show');
+        document.body.classList.add('modal-open');
+    };
+
+    const closePopup = () => {
+        popupOverlay.classList.remove('show');
+        document.body.classList.remove('modal-open');
+    };
+
+    window.addEventListener('load', () => {
+        setTimeout(openPopup, 300);
+    });
+
+    if (popupClose) {
+        popupClose.addEventListener('click', closePopup);
     }
-});
+
+    popupOverlay.addEventListener('click', function(e) {
+        if (e.target === popupOverlay) {
+            closePopup();
+        }
+    });
+
+    if (popupForm && popupInput) {
+        popupForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = popupInput.value.trim();
+            if (email && email.includes('@')) {
+                alert('Thanks for subscribing! Discount code sent to your inbox.');
+                popupInput.value = '';
+                closePopup();
+            } else {
+                alert('Please enter a valid email address.');
+            }
+        });
+    }
+}
 
 // Search functionality
-document.querySelector('.search-btn').addEventListener('click', function() {
-    const searchInput = document.querySelector('.search-input');
-    const searchTerm = searchInput.value.trim();
-    
-    if (searchTerm) {
-        alert(`Searching for: "${searchTerm}"\n\n(Links are non-functional in this recreation)`);
-        searchInput.value = '';
-    }
-});
+const searchBtn = document.querySelector('.search-btn');
+const searchInput = document.querySelector('.search-input');
 
-// Search on Enter key
-document.querySelector('.search-input').addEventListener('keypress', function(e) {
-    if (e.key === 'Enter') {
-        document.querySelector('.search-btn').click();
-    }
-});
+if (searchBtn && searchInput) {
+    searchBtn.addEventListener('click', function() {
+        const searchTerm = searchInput.value.trim();
+        if (searchTerm) {
+            alert(`Searching for: "${searchTerm}"\n\n(Links are non-functional in this recreation)`);
+            searchInput.value = '';
+        }
+    });
+
+    searchInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            searchBtn.click();
+        }
+    });
+}
 
 // Category navigation
 document.querySelectorAll('.cat-link').forEach(link => {
@@ -92,7 +141,7 @@ document.querySelector('.hero-cta').addEventListener('click', function() {
 // Action items
 document.querySelectorAll('.action-item').forEach(item => {
     item.addEventListener('click', function() {
-        const label = this.querySelector('.label').textContent;
+        const label = this.querySelector('.action-text')?.textContent?.trim() || 'Action';
         alert(`${label} clicked\n\n(Navigation links are non-functional in this recreation)`);
     });
 });
